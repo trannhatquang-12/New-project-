@@ -1,7 +1,7 @@
 // Initial Data (Mock Data)
 let products = [
     { id: 1, code: 'SP001', name: 'MacBook Pro M2 14-inch', quantity: 15 },
-    { id: 2, code: 'SP002', name: 'iPhone 14 Pro Max 256GB', quantity: 0 },
+    { id: 2, code: 'SP002', name: 'iPhone 20 Pro Max 10000GB', quantity: 10 },
     { id: 3, code: 'SP003', name: 'Tai nghe AirPods Pro 2', quantity: 42 },
     { id: 4, code: 'SP004', name: 'Chuột Logitech MX Master 3S', quantity: 8 },
     { id: 5, code: 'SP005', name: 'Màn hình Dell UltraSharp 27"', quantity: 0 },
@@ -40,36 +40,36 @@ document.addEventListener('DOMContentLoaded', () => {
 function renderTable() {
     const searchTerm = searchInput.value.toLowerCase();
     const filterStatus = statusFilter.value;
-    
+
     // Filter logic
     const filteredProducts = products.filter(product => {
-        const matchesSearch = product.code.toLowerCase().includes(searchTerm) || 
-                              product.name.toLowerCase().includes(searchTerm);
-        
+        const matchesSearch = product.code.toLowerCase().includes(searchTerm) ||
+            product.name.toLowerCase().includes(searchTerm);
+
         let matchesStatus = true;
         if (filterStatus === 'in_stock') {
             matchesStatus = product.quantity > 0;
         } else if (filterStatus === 'out_of_stock') {
             matchesStatus = product.quantity === 0;
         }
-        
+
         return matchesSearch && matchesStatus;
     });
 
     // Clear current table
     productTableBody.innerHTML = '';
-    
+
     if (filteredProducts.length === 0) {
         emptyState.style.display = 'block';
     } else {
         emptyState.style.display = 'none';
-        
+
         // Populate table
         filteredProducts.forEach(product => {
             const inStock = product.quantity > 0;
             const statusClass = inStock ? 'badge-success' : 'badge-danger';
             const statusText = inStock ? 'Còn hàng' : 'Hết hàng';
-            
+
             const tr = document.createElement('tr');
             tr.innerHTML = `
                 <td class="font-medium">${product.code}</td>
@@ -101,7 +101,7 @@ function updateStats() {
     const total = products.length;
     const inStock = products.filter(p => p.quantity > 0).length;
     const outOfStock = products.filter(p => p.quantity === 0).length;
-    
+
     // Animate numbers (simple implementation)
     totalProductsEl.textContent = total;
     inStockProductsEl.textContent = inStock;
@@ -116,7 +116,7 @@ statusFilter.addEventListener('change', renderTable);
 function openModal(isEdit = false) {
     modalTitle.textContent = isEdit ? 'Cập nhật sản phẩm' : 'Thêm sản phẩm mới';
     productModal.classList.add('active');
-    if(!isEdit) productCodeInput.focus();
+    if (!isEdit) productCodeInput.focus();
 }
 
 function closeModal() {
@@ -144,12 +144,12 @@ productModal.addEventListener('click', (e) => {
 // Handle Form Submit (Add/Edit)
 productForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    
+
     const id = editProductId.value;
     const code = productCodeInput.value.trim();
     const name = productNameInput.value.trim();
     const quantity = parseInt(productQuantityInput.value, 10);
-    
+
     if (id) {
         // Edit existing
         const index = products.findIndex(p => p.id == id);
@@ -166,14 +166,14 @@ productForm.addEventListener('submit', (e) => {
             quantity
         });
     }
-    
+
     closeModal();
     renderTable();
     updateStats();
 });
 
 // Edit Product
-window.editProduct = function(id) {
+window.editProduct = function (id) {
     const product = products.find(p => p.id === id);
     if (product) {
         editProductId.value = product.id;
@@ -185,7 +185,7 @@ window.editProduct = function(id) {
 }
 
 // Delete Product
-window.deleteProduct = function(id) {
+window.deleteProduct = function (id) {
     if (confirm('Bạn có chắc chắn muốn xóa sản phẩm này không?')) {
         products = products.filter(p => p.id !== id);
         renderTable();
