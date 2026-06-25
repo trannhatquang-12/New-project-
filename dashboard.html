@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goods Management Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon"><i class="ri-box-3-fill"></i></div>
+                <h2>Kho Hàng</h2>
+                <button class="btn-icon close-sidebar" id="closeSidebarBtn"><i class="ri-close-line"></i></button>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-target="page-overview">
+                    <i class="ri-dashboard-line"></i>
+                    <span>Tổng quan</span>
+                </a>
+                <a href="#" class="nav-item" data-target="page-products">
+                    <i class="ri-archive-line"></i>
+                    <span>Sản phẩm</span>
+                </a>
+                <a href="#" class="nav-item" data-target="page-import-export">
+                    <i class="ri-truck-line"></i>
+                    <span>Nhập/Xuất</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="ri-bar-chart-box-line"></i>
+                    <span>Báo cáo</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="ri-settings-3-line"></i>
+                    <span>Cài đặt</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="btn-icon menu-toggle" id="menuToggleBtn"><i class="ri-menu-line"></i></button>
+                    <h1 class="page-title" id="mainPageTitle">Tổng quan</h1>
+                </div>
+                <div class="header-right">
+                    <button class="btn-icon theme-toggle" id="themeToggleBtn" title="Đổi giao diện">
+                        <i class="ri-moon-line" id="themeIcon"></i>
+                    </button>
+                    <div class="user-profile">
+                        <img src="https://i.pravatar.cc/150?img=11" alt="User Avatar" class="avatar">
+                        <div class="user-info">
+                            <span class="user-name">Quản trị viên</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Pages Container -->
+            <div class="content-wrapper">
+                
+                <!-- PAGE: OVERVIEW -->
+                <div class="page-section active" id="page-overview">
+                    <!-- Summary Cards -->
+                    <div class="summary-cards">
+                        <div class="card summary-card">
+                            <div class="card-icon blue"><i class="ri-stack-line"></i></div>
+                            <div class="card-info">
+                                <h3>Tổng sản phẩm</h3>
+                                <p id="totalProductsCount">0</p>
+                            </div>
+                        </div>
+                        <div class="card summary-card">
+                            <div class="card-icon green"><i class="ri-wallet-3-line"></i></div>
+                            <div class="card-info">
+                                <h3>Tổng giá trị kho</h3>
+                                <p id="totalInventoryValue">0 đ</p>
+                            </div>
+                        </div>
+                        <div class="card summary-card">
+                            <div class="card-icon red"><i class="ri-alarm-warning-line"></i></div>
+                            <div class="card-info">
+                                <h3>Sắp hết hàng</h3>
+                                <p id="lowStockProducts">0</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Row -->
+                    <div class="charts-row">
+                        <div class="card chart-card">
+                            <div class="card-header">
+                                <h3>Thống kê theo danh mục</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="categoryChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="card chart-card">
+                            <div class="card-header">
+                                <h3>Lưu lượng Nhập/Xuất 6 tháng</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="flowChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PAGE: PRODUCTS -->
+                <div class="page-section" id="page-products">
+                    <div class="toolbar">
+                        <div class="toolbar-left">
+                            <div class="search-box">
+                                <i class="ri-search-line"></i>
+                                <input type="text" id="searchInput" placeholder="Tìm kiếm sản phẩm...">
+                            </div>
+                            <div class="filter-box">
+                                <select id="categoryFilter">
+                                    <option value="all">Tất cả danh mục</option>
+                                    <option value="Điện thoại">Điện thoại</option>
+                                    <option value="Laptop">Laptop</option>
+                                    <option value="Phụ kiện">Phụ kiện</option>
+                                </select>
+                            </div>
+                            <div class="filter-box">
+                                <select id="statusFilter">
+                                    <option value="all">Tất cả trạng thái</option>
+                                    <option value="in_stock">Còn hàng</option>
+                                    <option value="out_of_stock">Hết hàng</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="toolbar-right">
+                            <button class="btn btn-outline" id="exportBtn">
+                                <i class="ri-download-line"></i> Xuất file
+                            </button>
+                            <button class="btn btn-primary" id="addBtn">
+                                <i class="ri-add-line"></i> Thêm sản phẩm
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Data Table -->
+                    <div class="card table-card">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th class="sortable" data-sort="code">Mã SP <i class="ri-arrow-up-down-line"></i></th>
+                                        <th>Sản phẩm</th>
+                                        <th class="sortable" data-sort="category">Danh mục <i class="ri-arrow-up-down-line"></i></th>
+                                        <th class="sortable" data-sort="price">Giá bán <i class="ri-arrow-up-down-line"></i></th>
+                                        <th class="sortable" data-sort="quantity">Tồn kho <i class="ri-arrow-up-down-line"></i></th>
+                                        <th>Trạng thái</th>
+                                        <th>Hành động</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="productTableBody">
+                                    <!-- Data will be injected by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Empty State -->
+                        <div class="empty-state" id="emptyState" style="display: none;">
+                            <i class="ri-inbox-archive-line"></i>
+                            <p>Không tìm thấy sản phẩm nào</p>
+                        </div>
+
+                        <!-- Pagination -->
+                        <div class="pagination">
+                            <div class="pagination-info" id="paginationInfo">Hiển thị 1-5 của 5 sản phẩm</div>
+                            <div class="pagination-controls">
+                                <button class="btn-page" id="prevPageBtn" disabled><i class="ri-arrow-left-s-line"></i></button>
+                                <div class="page-numbers" id="pageNumbers">
+                                    <button class="btn-page active">1</button>
+                                </div>
+                                <button class="btn-page" id="nextPageBtn" disabled><i class="ri-arrow-right-s-line"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PAGE: IMPORT/EXPORT (Placeholder) -->
+                <div class="page-section" id="page-import-export">
+                    <div class="card">
+                        <div class="empty-state">
+                            <i class="ri-truck-line"></i>
+                            <p>Tính năng Nhập/Xuất kho đang được phát triển</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Adding/Editing Product -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-container modal-lg">
+            <div class="modal-header">
+                <h2 id="modalTitle">Thêm sản phẩm mới</h2>
+                <button class="btn-close" id="closeModalBtn"><i class="ri-close-line"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="productForm">
+                    <input type="hidden" id="editProductId">
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="productCode">Mã SP <span class="required">*</span></label>
+                            <input type="text" id="productCode" required placeholder="VD: SP001">
+                        </div>
+                        <div class="form-group">
+                            <label for="productCategory">Danh mục <span class="required">*</span></label>
+                            <select id="productCategory" required>
+                                <option value="" disabled selected>Chọn danh mục</option>
+                                <option value="Điện thoại">Điện thoại</option>
+                                <option value="Laptop">Laptop</option>
+                                <option value="Phụ kiện">Phụ kiện</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-span-2">
+                            <label for="productName">Tên sản phẩm <span class="required">*</span></label>
+                            <input type="text" id="productName" required placeholder="Nhập tên sản phẩm...">
+                        </div>
+                        <div class="form-group">
+                            <label for="productPrice">Giá bán (VNĐ) <span class="required">*</span></label>
+                            <input type="number" id="productPrice" required min="0" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="productQuantity">Số lượng tồn kho <span class="required">*</span></label>
+                            <input type="number" id="productQuantity" required min="0" value="0">
+                        </div>
+                        <div class="form-group col-span-2">
+                            <label for="productImage">URL Hình ảnh</label>
+                            <input type="url" id="productImage" placeholder="https://example.com/image.jpg">
+                        </div>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-outline" id="cancelBtn">Hủy</button>
+                        <button type="submit" class="btn btn-primary">Lưu sản phẩm</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -3,162 +3,384 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Goods Management Dashboard</title>
+    <title>WareLogistics - Giải pháp Kho bãi & Vận tải Toàn diện</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="public_styles.css">
 </head>
 <body>
-    <div class="app-container">
-        <!-- Sidebar -->
-        <aside class="sidebar">
-            <div class="sidebar-header">
-                <div class="logo-icon"><i class="ri-box-3-fill"></i></div>
-                <h2>Kho Hàng</h2>
-            </div>
-            <nav class="sidebar-nav">
-                <a href="#" class="nav-item active">
-                    <i class="ri-dashboard-line"></i>
-                    <span>Tổng quan</span>
-                </a>
-                <a href="#" class="nav-item">
-                    <i class="ri-archive-line"></i>
-                    <span>Sản phẩm</span>
-                </a>
-                <a href="#" class="nav-item">
-                    <i class="ri-truck-line"></i>
-                    <span>Nhập/Xuất</span>
-                </a>
-                <a href="#" class="nav-item">
-                    <i class="ri-bar-chart-box-line"></i>
-                    <span>Báo cáo</span>
-                </a>
-                <a href="#" class="nav-item">
-                    <i class="ri-settings-3-line"></i>
-                    <span>Cài đặt</span>
-                </a>
+
+    <!-- Header / Navbar -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="ri-box-3-fill"></i> WareLogistics
+            </a>
+            
+            <nav class="nav-links" id="navLinks">
+                <a href="#home" class="active">Trang chủ</a>
+                <a href="#about">Giới thiệu</a>
+                <a href="#services">Dịch vụ</a>
+                <a href="#pricing">Bảng giá</a>
+                <a href="#news">Tin tức</a>
+                <a href="#contact">Liên hệ</a>
             </nav>
-        </aside>
 
-        <!-- Main Content -->
-        <main class="main-content">
-            <!-- Header (Search & Add) -->
-            <header class="top-header">
-                <div class="header-left">
-                    <h1 class="page-title">Quản lý hàng hóa</h1>
-                </div>
-                <div class="header-right">
-                    <div class="search-box">
-                        <i class="ri-search-line"></i>
-                        <input type="text" id="searchInput" placeholder="Tìm kiếm sản phẩm...">
-                    </div>
-                    <div class="filter-box">
-                        <select id="statusFilter">
-                            <option value="all">Tất cả trạng thái</option>
-                            <option value="in_stock">Còn hàng</option>
-                            <option value="out_of_stock">Hết hàng</option>
-                        </select>
-                    </div>
-                    <button class="btn btn-primary" id="addBtn">
-                        <i class="ri-add-line"></i> Thêm sản phẩm
-                    </button>
-                    <div class="user-profile">
-                        <img src="https://i.pravatar.cc/150?img=11" alt="User Avatar" class="avatar">
-                    </div>
-                </div>
-            </header>
-
-            <!-- Dashboard Content -->
-            <div class="content-wrapper">
-                <!-- Summary Cards -->
-                <div class="summary-cards">
-                    <div class="card summary-card">
-                        <div class="card-icon blue"><i class="ri-stack-line"></i></div>
-                        <div class="card-info">
-                            <h3>Tổng sản phẩm</h3>
-                            <p id="totalProducts">0</p>
-                        </div>
-                    </div>
-                    <div class="card summary-card">
-                        <div class="card-icon green"><i class="ri-checkbox-circle-line"></i></div>
-                        <div class="card-info">
-                            <h3>Còn hàng</h3>
-                            <p id="inStockProducts">0</p>
-                        </div>
-                    </div>
-                    <div class="card summary-card">
-                        <div class="card-icon red"><i class="ri-close-circle-line"></i></div>
-                        <div class="card-info">
-                            <h3>Hết hàng</h3>
-                            <p id="outOfStockProducts">0</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Data Table -->
-                <div class="card table-card">
-                    <div class="table-header">
-                        <h2>Danh sách sản phẩm</h2>
-                    </div>
-                    <div class="table-responsive">
-                        <table class="data-table">
-                            <thead>
-                                <tr>
-                                    <th>Mã SP</th>
-                                    <th>Tên sản phẩm</th>
-                                    <th>Số lượng tồn kho</th>
-                                    <th>Trạng thái</th>
-                                    <th>Hành động</th>
-                                </tr>
-                            </thead>
-                            <tbody id="productTableBody">
-                                <!-- Data will be injected by JavaScript -->
-                            </tbody>
-                        </table>
-                    </div>
-                    <!-- Empty State (Hidden by default) -->
-                    <div class="empty-state" id="emptyState" style="display: none;">
-                        <i class="ri-inbox-archive-line"></i>
-                        <p>Không tìm thấy sản phẩm nào</p>
-                    </div>
-                </div>
+            <div class="nav-actions">
+                <a href="#" class="btn btn-primary" id="openLoginModalBtn">
+                    <i class="ri-user-line"></i> Đăng nhập
+                </a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="ri-menu-line"></i>
+                </button>
             </div>
-        </main>
+        </div>
+    </header>
+
+    <!-- Mobile Nav Overlay -->
+    <div class="mobile-nav" id="mobileNav">
+        <a href="#home">Trang chủ</a>
+        <a href="#about">Giới thiệu</a>
+        <a href="#services">Dịch vụ</a>
+        <a href="#pricing">Bảng giá</a>
+        <a href="#news">Tin tức</a>
+        <a href="#contact">Liên hệ</a>
+        <a href="#" class="btn btn-primary" id="mobileLoginBtn">Đăng nhập Quản trị</a>
     </div>
 
-    <!-- Modal for Adding/Editing Product -->
-    <div class="modal-overlay" id="productModal">
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <span class="badge">Dịch vụ Logistic Số 1</span>
+            <h1>Giải pháp Kho bãi & <br>Nhà xưởng Thông minh</h1>
+            <p>Hệ thống kho bãi hiện đại, tích hợp công nghệ quản lý tự động, mang đến sự an toàn tuyệt đối và tối ưu hóa chi phí lưu trữ cho doanh nghiệp của bạn.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary btn-lg">Nhận báo giá ngay</a>
+                <a href="#services" class="btn btn-outline-light btn-lg">Khám phá dịch vụ</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features / Highlights -->
+    <section class="features">
+        <div class="container features-grid">
+            <div class="feature-card">
+                <div class="icon-box"><i class="ri-shield-check-line"></i></div>
+                <h3>An toàn tuyệt đối</h3>
+                <p>Hệ thống an ninh, PCCC đạt chuẩn quốc tế, bảo vệ hàng hóa 24/7.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box"><i class="ri-24-hours-line"></i></div>
+                <h3>Linh hoạt 24/7</h3>
+                <p>Hỗ trợ xuất/nhập hàng liên tục không kể ngày đêm hay cuối tuần.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box"><i class="ri-map-pin-line"></i></div>
+                <h3>Vị trí đắc địa</h3>
+                <p>Kho bãi nằm gần các cảng biển và tuyến đường giao thông huyết mạch.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about section-padding" id="about">
+        <div class="container about-grid">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80" alt="Warehouse inside">
+                <div class="experience-badge">
+                    <span class="number">15+</span>
+                    <span class="text">Năm <br>Kinh nghiệm</span>
+                </div>
+            </div>
+            <div class="about-content">
+                <div class="section-title">
+                    <span class="subtitle">Về chúng tôi</span>
+                    <h2>Hơn một thập kỷ đồng hành cùng chuỗi cung ứng Việt</h2>
+                </div>
+                <p>WareLogistics là đối tác tin cậy của hơn 500 doanh nghiệp trong và ngoài nước. Chúng tôi cung cấp các giải pháp lưu trữ, bốc xếp và vận tải toàn diện, giúp khách hàng tối ưu hóa luồng hàng hóa và tiết kiệm chi phí.</p>
+                <ul class="about-list">
+                    <li><i class="ri-checkbox-circle-fill"></i> Hệ thống phần mềm quản lý kho WMS độc quyền.</li>
+                    <li><i class="ri-checkbox-circle-fill"></i> Diện tích kho bãi lên đến 50.000m2.</li>
+                    <li><i class="ri-checkbox-circle-fill"></i> Trang bị xe nâng, cần cẩu hiện đại.</li>
+                </ul>
+                <a href="#contact" class="btn btn-secondary">Tìm hiểu thêm <i class="ri-arrow-right-line"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services section-padding bg-light" id="services">
+        <div class="container">
+            <div class="section-title text-center">
+                <span class="subtitle">Dịch vụ của chúng tôi</span>
+                <h2>Giải pháp toàn diện cho doanh nghiệp</h2>
+            </div>
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=600&q=80" alt="Cho thuê kho bãi">
+                    </div>
+                    <div class="service-content">
+                        <h3>Cho thuê kho bãi & Nhà xưởng</h3>
+                        <p>Cung cấp đa dạng các loại kho: kho thường, kho mát, kho lạnh, kho ngoại quan với diện tích linh hoạt.</p>
+                        <a href="#" class="read-more">Chi tiết <i class="ri-arrow-right-line"></i></a>
+                    </div>
+                </div>
+                <!-- Service 2 -->
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=600&q=80" alt="Quản lý hàng hóa">
+                    </div>
+                    <div class="service-content">
+                        <h3>Quản lý hàng hóa & Tồn kho</h3>
+                        <p>Kiểm đếm, đóng gói, dán nhãn và theo dõi hàng tồn kho theo thời gian thực bằng hệ thống mã vạch.</p>
+                        <a href="#" class="read-more">Chi tiết <i class="ri-arrow-right-line"></i></a>
+                    </div>
+                </div>
+                <!-- Service 3 -->
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=600&q=80" alt="Vận tải bốc xếp">
+                    </div>
+                    <div class="service-content">
+                        <h3>Vận tải & Xếp dỡ</h3>
+                        <p>Đội xe tải hùng hậu và đội ngũ nhân công bốc xếp chuyên nghiệp, đáp ứng giao nhận nhanh chóng.</p>
+                        <a href="#" class="read-more">Chi tiết <i class="ri-arrow-right-line"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing section-padding" id="pricing">
+        <div class="container">
+            <div class="section-title text-center">
+                <span class="subtitle">Bảng giá tham khảo</span>
+                <h2>Gói dịch vụ minh bạch, tối ưu</h2>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Kho Thường</h3>
+                        <div class="price"><span>Từ </span>100.000đ<span>/m2/tháng</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="ri-check-line"></i> Phù hợp lưu trữ hàng tiêu dùng</li>
+                        <li><i class="ri-check-line"></i> Bảo vệ vòng ngoài 24/7</li>
+                        <li><i class="ri-check-line"></i> PCCC tiêu chuẩn</li>
+                        <li><i class="ri-check-line"></i> Báo cáo tồn kho hàng tháng</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline">Đăng ký ngay</a>
+                </div>
+
+                <div class="pricing-card popular">
+                    <div class="popular-badge">Phổ biến nhất</div>
+                    <div class="pricing-header">
+                        <h3>Kho Mát (15-25°C)</h3>
+                        <div class="price"><span>Từ </span>250.000đ<span>/m2/tháng</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="ri-check-line"></i> Phù hợp mỹ phẩm, dược phẩm</li>
+                        <li><i class="ri-check-line"></i> Kiểm soát nhiệt độ độ ẩm</li>
+                        <li><i class="ri-check-line"></i> Hệ thống WMS theo dõi HSD</li>
+                        <li><i class="ri-check-line"></i> Vệ sinh, hun trùng định kỳ</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary">Đăng ký ngay</a>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Kho Lạnh (-20°C)</h3>
+                        <div class="price"><span>Từ </span>450.000đ<span>/pallet/tháng</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="ri-check-line"></i> Phù hợp thực phẩm đông lạnh</li>
+                        <li><i class="ri-check-line"></i> Máy nén lạnh công suất cao</li>
+                        <li><i class="ri-check-line"></i> Giám sát nhiệt độ qua App</li>
+                        <li><i class="ri-check-line"></i> Hỗ trợ xe tải lạnh giao nhận</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline">Đăng ký ngay</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News / Blog Section -->
+    <section class="news section-padding bg-light" id="news">
+        <div class="container">
+            <div class="section-title text-center">
+                <span class="subtitle">Tin tức & Sự kiện</span>
+                <h2>Cập nhật thông tin Logistics</h2>
+            </div>
+            <div class="news-grid">
+                <article class="news-card">
+                    <img src="https://images.unsplash.com/photo-1542296332-2e4473faf563?auto=format&fit=crop&w=600&q=80" alt="News 1">
+                    <div class="news-content">
+                        <span class="date">25 Tháng 6, 2026</span>
+                        <h3><a href="#">Ứng dụng AI trong quản lý kho bãi hiện đại</a></h3>
+                        <p>Trí tuệ nhân tạo đang thay đổi hoàn toàn cách chúng ta vận hành và dự báo tồn kho...</p>
+                    </div>
+                </article>
+                <article class="news-card">
+                    <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=600&q=80" alt="News 2">
+                    <div class="news-content">
+                        <span class="date">20 Tháng 6, 2026</span>
+                        <h3><a href="#">WareLogistics khánh thành cụm kho 10.000m2 tại Bình Dương</a></h3>
+                        <p>Nhằm đáp ứng nhu cầu tăng cao, chúng tôi vừa đưa vào hoạt động trung tâm logistic mới...</p>
+                    </div>
+                </article>
+                <article class="news-card">
+                    <img src="https://images.unsplash.com/photo-1620436440656-7871b6fa2ee3?auto=format&fit=crop&w=600&q=80" alt="News 3">
+                    <div class="news-content">
+                        <span class="date">15 Tháng 6, 2026</span>
+                        <h3><a href="#">Cẩm nang chọn dịch vụ lưu kho an toàn cho SMEs</a></h3>
+                        <p>Những tiêu chí không thể bỏ qua khi các doanh nghiệp vừa và nhỏ lựa chọn đối tác lưu kho...</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact section-padding" id="contact">
+        <div class="container contact-grid">
+            <div class="contact-info">
+                <div class="section-title">
+                    <span class="subtitle">Liên hệ</span>
+                    <h2>Kết nối ngay với chúng tôi</h2>
+                </div>
+                <p>Đừng ngần ngại để lại lời nhắn hoặc liên hệ qua hotline. Đội ngũ chuyên gia của chúng tôi luôn sẵn sàng hỗ trợ bạn 24/7.</p>
+                <div class="contact-methods">
+                    <div class="method">
+                        <div class="icon"><i class="ri-map-pin-2-fill"></i></div>
+                        <div>
+                            <h4>Trụ sở chính</h4>
+                            <p>Lô A1, KCN Tân Bình, Q. Tân Phú, TP.HCM</p>
+                        </div>
+                    </div>
+                    <div class="method">
+                        <div class="icon"><i class="ri-phone-fill"></i></div>
+                        <div>
+                            <h4>Hotline</h4>
+                            <p>1900 8888 99</p>
+                        </div>
+                    </div>
+                    <div class="method">
+                        <div class="icon"><i class="ri-mail-send-fill"></i></div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>contact@warelogistics.vn</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <h3>Gửi yêu cầu báo giá</h3>
+                    <div class="form-group">
+                        <input type="text" placeholder="Họ và tên *" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Email của bạn *" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" placeholder="Số điện thoại *" required>
+                    </div>
+                    <div class="form-group">
+                        <select>
+                            <option value="">Chọn dịch vụ quan tâm</option>
+                            <option value="khothuong">Thuê kho thường</option>
+                            <option value="kholanh">Thuê kho lạnh</option>
+                            <option value="vantai">Vận tải bốc xếp</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea rows="4" placeholder="Nội dung yêu cầu..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Gửi yêu cầu</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <a href="#" class="logo footer-logo">
+                    <i class="ri-box-3-fill"></i> WareLogistics
+                </a>
+                <p>Giải pháp tối ưu hóa chuỗi cung ứng hàng đầu Việt Nam. Cam kết uy tín, chất lượng và an toàn tuyệt đối cho mọi hàng hóa.</p>
+                <div class="social-links">
+                    <a href="#"><i class="ri-facebook-circle-fill"></i></a>
+                    <a href="#"><i class="ri-youtube-fill"></i></a>
+                    <a href="#"><i class="ri-linkedin-fill"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Liên kết nhanh</h4>
+                <ul>
+                    <li><a href="#about">Về chúng tôi</a></li>
+                    <li><a href="#services">Dịch vụ</a></li>
+                    <li><a href="#pricing">Bảng giá</a></li>
+                    <li><a href="#news">Tin tức thị trường</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Dịch vụ</h4>
+                <ul>
+                    <li><a href="#">Kho bãi thông thường</a></li>
+                    <li><a href="#">Kho mát & Kho lạnh</a></li>
+                    <li><a href="#">Lưu trữ tài liệu</a></li>
+                    <li><a href="#">Dịch vụ vận tải</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Đăng ký nhận tin</h4>
+                <p>Nhận báo giá ưu đãi và tin tức logistics mới nhất.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Email của bạn...">
+                    <button type="submit"><i class="ri-send-plane-fill"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 WareLogistics. Tất cả quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
         <div class="modal-container">
             <div class="modal-header">
-                <h2 id="modalTitle">Thêm sản phẩm mới</h2>
-                <button class="btn-close" id="closeModalBtn"><i class="ri-close-line"></i></button>
+                <h2>Đăng nhập Hệ thống</h2>
+                <button class="btn-close" id="closeLoginModalBtn"><i class="ri-close-line"></i></button>
             </div>
             <div class="modal-body">
-                <form id="productForm">
-                    <input type="hidden" id="editProductId">
+                <form id="loginForm">
                     <div class="form-group">
-                        <label for="productCode">Mã SP <span class="required">*</span></label>
-                        <input type="text" id="productCode" required placeholder="VD: SP001">
-                    </div>
-                    <div class="form-group">
-                        <label for="productName">Tên sản phẩm <span class="required">*</span></label>
-                        <input type="text" id="productName" required placeholder="Nhập tên sản phẩm...">
+                        <label for="loginEmail">Email / Tài khoản</label>
+                        <input type="text" id="loginEmail" placeholder="admin" required value="admin">
                     </div>
                     <div class="form-group">
-                        <label for="productQuantity">Số lượng tồn kho <span class="required">*</span></label>
-                        <input type="number" id="productQuantity" required min="0" value="0">
+                        <label for="loginPassword">Mật khẩu</label>
+                        <input type="password" id="loginPassword" placeholder="••••••••" required value="admin123">
                     </div>
-                    <div class="modal-actions">
-                        <button type="button" class="btn btn-outline" id="cancelBtn">Hủy</button>
-                        <button type="submit" class="btn btn-primary">Lưu sản phẩm</button>
-                    </div>
+                    <button type="submit" class="btn btn-primary btn-block" style="margin-top: 10px;">
+                        Đăng nhập
+                    </button>
                 </form>
             </div>
         </div>
     </div>
 
-    <script src="app.js"></script>
+    <script src="public_app.js"></script>
 </body>
 </html>
